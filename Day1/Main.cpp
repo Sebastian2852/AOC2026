@@ -37,41 +37,27 @@ std::vector<int64_t> sortMap(std::unordered_map<int64_t, int64_t>& map)
     return vec;
 }
 
-int partOne()
+void partOne(const std::vector<int64_t>& vec)
 {
-    std::fstream file(INPUT_FILE, std::ios::in);
-    if (!file.is_open()) {
-        std::cerr << "ERROR: Failed to open input file" << std::endl;
-        return 1;
-    }
-
-    std::unordered_map<int64_t, int64_t> counts;
-
-    std::string line;
-    while (getline(file, line)) {
-        int64_t number = std::stoll(line);
-
-        if (counts.contains(number)) {
-            int64_t count = counts.at(number);
-            count++;
-            counts[number] = count;
-        } else {
-            counts.emplace(number, 1);
-        }
-    }
-
-    std::vector<int64_t> vec = sortMap(counts);
     int64_t total = vec[0];
     for (size_t i = 1; i <= 2; ++i) {
         total = total * vec[i];
     }
     int64_t answer = total; 
-    std::cout << "The solution is: " << answer << std::endl;
-
-    return 0;
+    std::cout << "[Part 1] The solution is: " << answer << std::endl;
 }
 
-int partTwo()
+void partTwo(const std::vector<int64_t>& vec)
+{
+    int64_t total = vec[vec.size() - 1];
+    for (size_t i = vec.size() - 2; i >= vec.size() - 3; --i) {
+        total = total * vec[i];
+    }
+    int64_t answer = total; 
+    std::cout << "[Part 2] The solution is: " << answer << std::endl;
+}
+
+int main() 
 {
     std::fstream file(INPUT_FILE, std::ios::in);
     if (!file.is_open()) {
@@ -95,20 +81,9 @@ int partTwo()
     }
 
     std::vector<int64_t> vec = sortMap(counts);
-    
-    int64_t total = vec[vec.size() - 1];
-    for (size_t i = vec.size() - 2; i >= vec.size() - 3; --i) {
-        total = total * vec[i];
-    }
-    int64_t answer = total; 
-    std::cout << "The solution is: " << answer << std::endl;
+
+    partOne(vec);
+    partTwo(vec);
 
     return 0;
-
-}
-
-int main() 
-{
-    // return partOne();
-    return partTwo();
 }
